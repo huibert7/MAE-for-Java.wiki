@@ -8,3 +8,16 @@ I created the Macintosh Application Environment for Java as a way to build rich 
 Over the years, I wrote several apps based on MAE for Java. The most popular was a game commissioned by the Spanish DGT agency to train drivers on the changes made to the driving regulations in the mid-90's.
 
 [[https://github.com/huibert7/MAE-for-Java/blob/master/Documentation/Screenshots/Rodando.png|alt=Rodando]]
+
+# Writing an applet with MAE
+
+## Defining the desktop size and the main application class
+
+The size of the desktop is defined within the applet tag. This tag is also used to define your applet's main class, which has to extend the java.applet.Applet class.
+
+**Example**
+```
+<applet codebase="Java Classes" code="MAE.class" width=402 height=267>
+</applet>
+```
+
