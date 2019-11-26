@@ -245,30 +245,25 @@ public void run()
 								theMenuBar.HiliteMenu(0);
 								break;
 							}
-							case (3): // inContent
-							{
-								if (AFC.FrontWindow() != theResult.theWindow)
-								{
-									if (!AFC.FrontWindow().modal)
-										theResult.theWindow.SelectWindow();
-									else
-										AFC.SysBeep();
-								}
-								else
-								{	Point	location = theResult.theWindow.GlobalToLocal(new Point(theEvent.x,theEvent.y));
-									FindControlResult result2 = theResult.theWindow.FindControl(location);
-									if (result2.part != 0)
-									{
-										i = result2.theControl.TrackControl(location);
-										if (i == 11)
-										{
-											if (result2.theControl.value == 0) result2.theControl.SetControlValue(1);
-											else result2.theControl.SetControlValue(0);
-										}
-									}
-								}
-								break;
-							}
+                  case (3): // inContent
+                  {
+                     if (AFC.FrontWindow() != theResult.theWindow) {
+                        if (!AFC.FrontWindow().modal) theResult.theWindow.SelectWindow();
+                        else AFC.SysBeep();
+                     }
+                     else {
+                        Point location = theResult.theWindow.GlobalToLocal(new Point(theEvent.x,theEvent.y));
+                        FindControlResult result2 = theResult.theWindow.FindControl(location);
+                        if (result2.part != 0) {
+                           i = result2.theControl.TrackControl(location);
+                           if (i == 11) {
+                              if (result2.theControl.value == 0) result2.theControl.SetControlValue(1);
+                              else result2.theControl.SetControlValue(0);
+                           }
+                        }
+                     }
+                     break;
+                  }
                   case (4): // inDrag
                   {
                      theResult.theWindow.DragWindow(new Point(theEvent.x,theEvent.y));
