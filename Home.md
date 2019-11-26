@@ -5,6 +5,6 @@ I created the Macintosh Application Environment for Java to to create rich inter
 
 [[https://github.com/huibert7/MAE-for-Java/blob/master/Documentation/Screenshots/MAE.png|alt=MAE]]
 
-Over the years, I wrote several apps based on MAE for Java. The most popular was a game commissioned by the Spanish DGT agency to train drivers on the changes made to the driving regulations in the mid-90'a.
+Over the years, I wrote several apps based on MAE for Java. The most popular was a game commissioned by the Spanish DGT agency to train drivers on the changes made to the driving regulations in the mid-90's.
 
 [[https://github.com/huibert7/MAE-for-Java/blob/master/Documentation/Screenshots/Rodando.png|alt=Rodando]]
