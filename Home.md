@@ -186,38 +186,36 @@ public void run()
 											Temp.SelectWindow();
 											break;
 										}
-										case (101):
-										{
-											switch (theItem)
-											{
-												case (0): // Send Behind
-												{
-													i = 0;
-													e = AFC.theWindows.elements();
-													while (e.hasMoreElements())
-													{
-														Temp = (NewWindow)e.nextElement();
-														if (Temp == AFC.FrontWindow()) break;
-														i++;
-													}
-													while (i>0)
-													{
-														i--;
-														Temp = (NewWindow)AFC.theWindows.elementAt(i);
-														if (Temp.visible) break;
-													}
-													if (i != 0) AFC.FrontWindow().SendBehind(Temp);
-													else AFC.FrontWindow().SendBehind(null);
-													break;
-												}
-												case (1): // Send Back
-												{
-													AFC.FrontWindow().SendBehind(null);
-													break;
-												}
-											}
-											break;
-										}
+                           case (101): {
+                              switch (theItem) {
+                                 case (0): // Send Behind
+                                 {
+                                    i = 0;
+                                    e = AFC.theWindows.elements();
+                                    while (e.hasMoreElements())
+                                    {
+                                       Temp = (NewWindow)e.nextElement();
+                                       if (Temp == AFC.FrontWindow()) break;
+                                       i++;
+                                    }
+                                    while (i>0)
+                                    {
+                                       i--;
+                                       Temp = (NewWindow)AFC.theWindows.elementAt(i);
+                                       if (Temp.visible) break;
+                                    }
+                                    if (i != 0) AFC.FrontWindow().SendBehind(Temp);
+                                    else AFC.FrontWindow().SendBehind(null);
+                                    break;
+                                 }
+                                 case (1): // Send Back
+                                 {
+                                    AFC.FrontWindow().SendBehind(null);
+                                    break;
+                                 }
+                              }
+                              break;
+                           }
                            case (102):
                            {
                               switch (theItem)
