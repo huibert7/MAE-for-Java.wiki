@@ -23,7 +23,7 @@ The size of the desktop is defined within the applet tag. This tag is also used 
 
 ## Setting up MAE
 
-Your applet needs to initialize MAE within the init() method.
+Your applet needs to initialize MAE within the init() method. This is also the place where the menu bar is created.
 
 **Example**
 ```
