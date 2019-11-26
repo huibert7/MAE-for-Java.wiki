@@ -48,3 +48,20 @@ public void init()
 	ApplicationThread.start();
 }
 ```
+Resources need to be freed up once the applet is destroyed.
+```
+public void Destroy()
+{
+	int	i = 0;
+	
+	ApplicationThread.RunLoop = false;
+	while (!ApplicationThread.RunLoop) i++;
+	ApplicationThread.stop();
+	ApplicationThread = null;
+	theDesktop.offScreenImage.flush();
+	theDesktop.offScreenImage = null;
+	theDesktop.offScreenImageGC.dispose();
+	theDesktop.offScreenImageGC = null;
+	theDesktop = null;
+}
+```
