@@ -116,76 +116,73 @@ The application logic resides within the event loop. In this loop, events (Mouse
 ```
 public void run()
 {
-	NewEvent		theEvent;
-	FindWindowResult	theResult;
-	int			i,theMenuResult,theMenu,theItem;
-	long			theGrowWindowResult;
-	String			text;
-	Enumeration		e;
-	NewWindow		Temp = null;
-	NewMItem		Temp2;
+   NewEvent		theEvent;
+   FindWindowResult	theResult;
+   int			i,theMenuResult,theMenu,theItem;
+   long			theGrowWindowResult;
+   String		text;
+   Enumeration		e;
+   NewWindow		Temp = null;
+   NewMItem		Temp2;
 
-	while (RunLoop) {
-		theEvent = AFC.GetNextEvent((short)0xFF);
-		if (theEvent != null) {
-			switch (theEvent.what) {
-				case (1): // mouseDown
-				{
-					theResult = AFC.FindWindow(theEvent.x,theEvent.y);
-					switch (theResult.part) {
-						case (0): // inDesk
-						{
-							Temp = AFC.FrontWindow();
-							if (Temp != null)
-							{
-								if (Temp.modal) AFC.SysBeep();
-							}
-							break;
-						}
-						case (1): // inMenuBar
-						{
-							Temp = AFC.FrontWindow();
-							if (Temp != null) if (Temp.modal) AFC.SysBeep();
-							else
-							{
-								theMenuResult = theMenuBar.MenuSelect(theEvent.x,theEvent.y);
-								theMenu = theMenuResult / 65536;
-								theItem = theMenuResult & 65535;
-								switch (theMenu) {
-									case (1): // Apple Menu
-									{
-										AFC.SysBeep();
-										AFC.Alert("Written by Huibert Aalbers, huibert@informix.com", 0, 250);
-										break;
-									}
-									case (2): // Edit Menu
-									{
-										AFC.watchCursor();
-										CreateWindow(1);
-										AFC.InitCursor();
-										break;
-									}
-									case (100):	// Select Window Menu
-									{
-										i = 0;
-										e = theMenuBar.GetMenu(2).GetMItem(0).AttachedMenu.myVector.elements();
-										while (e.hasMoreElements()) {
-											Temp2 = (NewMItem)e.nextElement();
-											if (i==theItem) Temp2.CheckItem(true);
-											else Temp2.CheckItem(false);
-											i++;
-										}
-											Temp2 = (NewMItem)theMenuBar.GetMenu(2).GetMItem(0).AttachedMenu.myVector.elementAt(theItem);
-											text = Temp2.Title.text;
-											e = AFC.theWindows.elements();
-											while (e.hasMoreElements())
-											{
-												Temp = (NewWindow)e.nextElement();
-												if (text.equals(Temp.title)) break;
-											}
-											Temp.SelectWindow();
-											break;
-										}
+   while (RunLoop) {
+      theEvent = AFC.GetNextEvent((short)0xFF);
+      if (theEvent != null) {
+         switch (theEvent.what) {
+            case (1): // mouseDown
+            {
+               theResult = AFC.FindWindow(theEvent.x,theEvent.y);
+               switch (theResult.part) {
+                  case (0): // inDesk
+                  {
+                     Temp = AFC.FrontWindow();
+                     if (Temp != null) {
+                        if (Temp.modal) AFC.SysBeep();
+                     }
+                     break;
+                  }
+                  case (1): // inMenuBar
+                  {
+                     Temp = AFC.FrontWindow();
+                     if (Temp != null) if (Temp.modal) AFC.SysBeep();
+                     else {
+                        theMenuResult = theMenuBar.MenuSelect(theEvent.x,theEvent.y);
+                        theMenu = theMenuResult / 65536;
+                        theItem = theMenuResult & 65535;
+                        switch (theMenu) {
+                           case (1): // Apple Menu
+                           {
+                              AFC.SysBeep();
+                              AFC.Alert("Written by Huibert Aalbers, huibert@informix.com", 0, 250);
+                              break;
+                           }
+                           case (2): // Edit Menu
+                           {
+                              AFC.watchCursor();
+                              CreateWindow(1);
+                              AFC.InitCursor();
+                              break;
+                           }
+                           case (100):	// Select Window Menu
+                           {
+                              i = 0;
+                              e = theMenuBar.GetMenu(2).GetMItem(0).AttachedMenu.myVector.elements();
+                              while (e.hasMoreElements()) {
+                                 Temp2 = (NewMItem)e.nextElement();
+                                 if (i==theItem) Temp2.CheckItem(true);
+                                 else Temp2.CheckItem(false);
+                                 i++;
+                              }
+                              Temp2 = (NewMItem)theMenuBar.GetMenu(2).GetMItem(0).AttachedMenu.myVector.elementAt(theItem);
+                              text = Temp2.Title.text;
+                              e = AFC.theWindows.elements();
+                              while (e.hasMoreElements()) {
+                                 Temp = (NewWindow)e.nextElement();
+                                 if (text.equals(Temp.title)) break;
+                              }
+                              Temp.SelectWindow();
+                              break;
+                           }
                            case (101): {
                               switch (theItem) {
                                  case (0): // Send Behind
