@@ -1,7 +1,7 @@
 # MAE for Java
 A Java GUI for applets to produce Rich Internet Applications. This project started before Sun Microsystem announced the Swing library. At the time, the only way to create applets with a GUI was to use the AWT and the results were clearly underwhelming.
 
-I created the Macintosh Application Environment for Java to to create rich internet applications that could run within the browser without requiring loading massive amounts of remote classes. MAE for Java is extremely lightweight and writing apps that use this library is quite easy.
+I created the Macintosh Application Environment for Java as a way to build rich internet applications that could run within the browser without requiring loading massive amounts of remote classes. MAE for Java is extremely lightweight and writing apps that use this library is quite easy.
 
 [[https://github.com/huibert7/MAE-for-Java/blob/master/Documentation/Screenshots/MAE.png|alt=MAE]]
 
