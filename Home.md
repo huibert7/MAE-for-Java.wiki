@@ -269,58 +269,58 @@ public void run()
 								}
 								break;
 							}
-						case (4): // inDrag
-						{
-							theResult.theWindow.DragWindow(new Point(theEvent.x,theEvent.y));
-							break;
-						}
-						case (5): // inGrow
-						{
-							theGrowWindowResult = theResult.theWindow.GrowWindow(new Point(theEvent.x,theEvent.y),new Rectangle(60,60,500,500));
-								theResult.theWindow.SizeWindow((int)theGrowWindowResult/65536,(int)theGrowWindowResult&65535);
-							break;
-						}
-						case (6): // inGoAway
-						{
-							if (AFC.TrackGoAway(theResult.theWindow,theEvent.x,theEvent.y,theResult.part)) theResult.theWindow.CloseWindow();
-							break;
-						}
-						case (7): {
-							if (AFC.TrackBox(theResult.theWindow,theEvent.x,theEvent.y,theResult.part))
-									theResult.theWindow.ZoomWindow(theResult.part,false);
-							break;
-						}
-						case (8): {
-							if (AFC.TrackBox(theResult.theWindow,theEvent.x,theEvent.y,theResult.part))
-									theResult.theWindow.ZoomWindow(theResult.part,false);
-							break;
-						}
-					}
-					break;
-				}
-				case (2): // mouseUp
-				{
-					break;
-				}
-				case (3): // keyDown
-				{
-					break;
-				}
-				case (4): // keyUp
-				{
-					break;
-				}
-				case (5): {
-					System.out.println("auto key");
-					break;
-				}
-			}
-		}
-	}
+                  case (4): // inDrag
+                  {
+                     theResult.theWindow.DragWindow(new Point(theEvent.x,theEvent.y));
+                     break;
+                  }
+                  case (5): // inGrow
+                  {
+                     theGrowWindowResult = theResult.theWindow.GrowWindow(new Point(theEvent.x,theEvent.y),new Rectangle(60,60,500,500));
+                     theResult.theWindow.SizeWindow((int)theGrowWindowResult/65536,(int)theGrowWindowResult&65535);
+                     break;
+                  }
+                  case (6): // inGoAway
+                  {
+                     if (AFC.TrackGoAway(theResult.theWindow,theEvent.x,theEvent.y,theResult.part)) theResult.theWindow.CloseWindow();
+                     break;
+                  }
+                  case (7): {
+                     if (AFC.TrackBox(theResult.theWindow,theEvent.x,theEvent.y,theResult.part))
+                        theResult.theWindow.ZoomWindow(theResult.part,false);
+                     break;
+                  }
+                  case (8): {
+                     if (AFC.TrackBox(theResult.theWindow,theEvent.x,theEvent.y,theResult.part))
+                        theResult.theWindow.ZoomWindow(theResult.part,false);
+                     break;
+                  }
+               }
+               break;
+            }
+            case (2): // mouseUp
+            {
+               break;
+            }
+            case (3): // keyDown
+            {
+               break;
+            }
+            case (4): // keyUp
+            {
+               break;
+            }
+            case (5): {
+               System.out.println("auto key");
+               break;
+            }
+         }
+      }
+   }
 		
-	while (AFC.theWindows.size() > 0) {
-		AFC.FrontWindow().CloseWindow();
-	}
-	RunLoop = true;
+   while (AFC.theWindows.size() > 0) {
+      AFC.FrontWindow().CloseWindow();
+   }
+   RunLoop = true;
 }
 ``
