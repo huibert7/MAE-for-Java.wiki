@@ -21,3 +21,30 @@ The size of the desktop is defined within the applet tag. This tag is also used 
 </applet>
 ```
 
+## Setting up MAE
+
+Your applet needs to initialize MAE within the init() method.
+
+**Example**
+```
+public void init()
+{
+	setLayout(new BorderLayout());
+	ApplicationThread = new Application();
+	theDesktop = new Desktop(this);
+	add("Center", theDesktop);
+
+	theMenuBar = new NewMenuBar(this,theDesktop);
+
+	/* Find the frame containing the applet. */
+	Container parent = getParent();
+	while (parent != null &&  !(parent instanceof Frame))
+	{
+  		parent = parent.getParent();
+	}
+	theFrame = (Frame)parent;
+
+	ApplicationThread.Setup(this);
+	ApplicationThread.start();
+}
+```
