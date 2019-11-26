@@ -218,33 +218,33 @@ public void run()
 											}
 											break;
 										}
-										case (102):
-										{
-											switch (theItem)
-											{
-												case (0):
-												{
-													AFC.FrontWindow().HideWindow();
-													break;
-												}
-												case (1):
-												{
-													e = AFC.theWindows.elements();
-													while (e.hasMoreElements())
-													{
-														Temp = (NewWindow)e.nextElement();
-														if (!Temp.visible) Temp.ShowWindow();
-													}
-													break;
-												}
-											}
-											break;
-										}
-									}
-								}
-								theMenuBar.HiliteMenu(0);
-								break;
-							}
+                           case (102):
+                           {
+                              switch (theItem)
+                              {
+                                 case (0):
+                                 {
+                                    AFC.FrontWindow().HideWindow();
+                                    break;
+                                 }
+                                 case (1):
+                                 {
+                                    e = AFC.theWindows.elements();
+                                    while (e.hasMoreElements())
+                                    {
+                                       Temp = (NewWindow)e.nextElement();
+                                       if (!Temp.visible) Temp.ShowWindow();
+                                    }
+                                    break;
+                                 }
+                              }
+                              break;
+                           }
+                        }
+                     }
+                     theMenuBar.HiliteMenu(0);
+                     break;
+                  }
                   case (3): // inContent
                   {
                      if (AFC.FrontWindow() != theResult.theWindow) {
