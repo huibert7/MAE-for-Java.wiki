@@ -65,3 +65,35 @@ public void Destroy()
 	theDesktop = null;
 }
 ```
+## Creating the Application and setting up the menu bar
+
+Your main application class has to extend java.util.Threat.
+
+```
+public class Application extends Thread
+{
+	int			Counter=1;
+	MAE			theApplet;
+	Desktop			theDesktop;
+	NewMenuBar		theMenuBar;
+	AppleFoundationClasses	AFC;
+	boolean			RunLoop = true;
+	
+	public void Setup(MAE app)
+	{
+		NewMenu	 Menu1,Menu2;
+	
+		theDesktop = app.theDesktop;
+		theMenuBar = app.theMenuBar;
+		theApplet = app;
+		AFC = new AppleFoundationClasses(this);
+
+		Menu1 = new NewMenu(1,"@",false,theDesktop);
+		Menu1.AddMItem("About MAE for Java...",false);
+		theMenuBar.AddMenu(Menu1);
+
+		Menu2 = new NewMenu(2,"File",false,theDesktop);
+		Menu2.AddMItem("New Window",false,'N');
+		theMenuBar.AddMenu(Menu2);
+	}
+```
