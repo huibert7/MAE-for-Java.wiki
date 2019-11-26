@@ -96,4 +96,5 @@ public class Application extends Thread
 		Menu2.AddMItem("New Window",false,'N');
 		theMenuBar.AddMenu(Menu2);
 	}
+
 ```
